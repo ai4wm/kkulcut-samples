@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>꿀컷 숏폼 제작</title>
+<meta name="description" content="폰으로 찍은 영상을 보내주시면 자막, 그래픽, 목소리, 소리까지 넣어 릴스와 쇼츠로 만들어 드려요. 1편 3만 원부터.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="폰으로 찍기만 하세요. 릴스는 꿀컷이 만들어요">
+<meta property="og:description" content="찍은 영상과 완성본을 직접 밀어서 비교해 보세요.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--blue:#2545ff;--pink:#ff9ecb;--mint:#8ff0c8;--yel:#ffe14d;--ink:#0f1238;--white:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--blue);color:var(--ink);font:17px/1.65 "IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3,.brand{font-family:"Black Han Sans","Malgun Gothic",sans-serif;font-weight:400;line-height:1.14;margin:0;text-wrap:balance}
+h1{font-size:clamp(48px,7.4vw,112px)}
+h2{font-size:clamp(38px,5.4vw,80px)}
+h3{font-size:26px}
+p{margin:0;max-width:31em}
+a{color:inherit}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+header{position:fixed;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:14px max(5vw,18px);pointer-events:none}
+header a{pointer-events:auto;text-decoration:none;min-height:44px;display:flex;align-items:center;border-radius:12px;padding:0 16px;background:var(--white);color:var(--ink)}
+header a:last-child{background:var(--yel);font-weight:600}
+header a{box-shadow:0 0 0 2px var(--ink)}
+.brand{font-size:22px}
+section{position:relative;min-height:112svh;padding:110px max(5vw,18px) 70px;display:flex;align-items:center}
+section>div{position:relative;z-index:2;width:min(46%,640px);display:grid;gap:22px;justify-items:start}
+#s0{min-height:100svh;color:var(--white)}
+#s1{background:var(--pink)}
+#s2{background:var(--ink);color:var(--white);min-height:128svh;align-items:flex-start}
+#s2>div{width:100%;max-width:none}
+#how{background:var(--mint);min-height:0}
+#price{background:var(--white);min-height:0}
+#s3{background:var(--yel);min-height:100svh}
+.wide>div{width:100%;max-width:1180px;margin:auto;justify-items:stretch;gap:34px}
+/* 자막처럼 단어를 따라가는 노란 칸 */
+h1 span{display:inline-block;padding:.04em .12em .02em;margin:0 -.04em;border-radius:.14em;transition:background .12s,color .12s,transform .16s}
+h1 .on{background:var(--yel);color:var(--ink);transform:rotate(-2deg) scale(1.04)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font-family:inherit;font-size:17px;font-weight:600;line-height:1;display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border:0;border-radius:12px;background:var(--yel);color:var(--ink);text-decoration:none;cursor:pointer;transition:transform .18s}
+.btn.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn.dark{background:var(--ink);color:var(--white)}
+.btn:hover{transform:translateY(-3px) rotate(-1deg)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--white)}
+.wipe{width:min(100%,430px);display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;font-weight:600;font-size:15px}
+input[type=range]{accent-color:var(--yel);width:100%;height:44px;margin:0;touch-action:pan-y}
+.layers{list-style:none;margin:0;padding:0;display:grid;gap:10px;width:100%}
+.layers li{background:var(--white);border-radius:12px;padding:12px 16px;display:grid;grid-template-columns:5.2em 1fr;gap:10px;align-items:baseline}
+.layers b{font-size:18px}
+ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+ol h3{margin-bottom:8px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+.plan{border-radius:20px;padding:26px 24px;background:#eef0ff;display:grid;gap:12px}
+.plan.best{background:var(--blue);color:var(--white)}
+.plan strong{font:400 40px/1.1 "Black Han Sans","Malgun Gothic",sans-serif}
+.plan ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.note{font-size:15px}
+.mail{font-size:clamp(24px,3.4vw,44px);font-weight:600;overflow-wrap:anywhere}
+footer{position:relative;z-index:2;background:var(--ink);color:var(--white);padding:28px max(5vw,18px) 44px;font-size:15px;display:flex;flex-wrap:wrap;gap:8px 24px}
+dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none;margin:auto}
+dialog::backdrop{background:#0f1238e6}
+dialog video{display:block;height:min(82dvh,calc((100vw - 36px)*16/9));aspect-ratio:9/16;border-radius:20px;background:#000}
+dialog button{margin:12px auto 0;display:flex}
+#say{position:fixed;z-index:9;left:50%;bottom:26px;translate:-50% 0;background:var(--ink);color:var(--white);padding:14px 22px;border-radius:12px;font-weight:600;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;width:max-content;max-width:90vw}
+#say.on{opacity:1;visibility:visible}
+@media(max-aspect-ratio:1/1){
+ section{align-items:flex-end;padding-bottom:56px}
+ section>div{width:100%;gap:16px}
+ #s0{padding-bottom:30px}
+ #s1{min-height:138svh}
+ #s2{min-height:112svh}
+ #s3{min-height:0;padding-top:90px}
+ ol,.plans{grid-template-columns:minmax(0,1fr)}
+ .layers li{grid-template-columns:4.6em 1fr;padding:10px 14px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,h1 span{transition:none}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="#s0">꿀컷 숏폼</a><a href="#s3">문의하기</a></header>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<main>
+<section id="s0"><div>
+  <h1 id="h1">폰으로 찍기만 하세요</h1>
+  <p>사장님이 찍은 영상을 보내주시면 자막, 그래픽, 목소리까지 넣어 릴스와 쇼츠로 만들어 드려요.</p>
+  <label class="wipe"><span>찍은 영상</span><input id="wipe" type="range" min="0" max="100" value="50" aria-label="찍은 영상과 완성본 비교"><span>완성본</span></label>
+  <div class="btns"><a class="btn" href="#price">가격 보기</a><button class="btn line" data-v="flower.mp4">소리 켜고 보기</button></div>
+</div></section>
+
+<section id="s1"><div>
+  <h2>영상 하나에 이만큼 얹어요</h2>
+  <p>위에서 본 15초 영상을 층층이 나눠 봤어요. 원래는 폰으로 찍은 26초짜리 꽃 영상이에요.</p>
+  <ul class="layers">
+    <li><b>촬영본</b><span>덜 흔들린 부분만 골라 색과 선명도를 다듬어요</span></li>
+    <li><b>그래픽</b><span>첫 2초에 멈춰 보게 할 제목과 그림을 올려요</span></li>
+    <li><b>자막</b><span>말하는 단어를 따라 노란 칸이 움직여요</span></li>
+    <li><b>소리</b><span>목소리, 효과음, 음악의 크기를 맞춰요</span></li>
+  </ul>
+</div></section>
+
+<section id="s2"><div>
+  <h2>직접 만든 영상들</h2>
+  <p>꽃 영상은 폰 촬영본으로, 뉴스 영상은 촬영 없이 그래픽만으로 만들었어요. 음식 영상 네 개는 AI로 만든 장면이에요.</p>
+  <div class="btns"><button class="btn" data-v="flower.mp4">꽃 영상 전체 보기</button><button class="btn line" data-v="news.mp4">뉴스 영상 전체 보기</button></div>
+</div></section>
+
+<section id="how" class="wide"><div>
+  <h2>사장님은 찍는 것까지만</h2>
+  <ol>
+    <li><h3>알려주세요</h3><p>무슨 가게인지, 뭘 제일 팔고 싶은지 적어주세요.</p></li>
+    <li><h3>그대로 찍으세요</h3><p>무엇을 어떻게 찍을지 장면별로 적어 드려요. (월 묶음)</p></li>
+    <li><h3>보내주세요</h3><p>폰으로 찍은 영상이나 사진이면 돼요.</p></li>
+    <li><h3>올리면 끝</h3><p>세로 영상, 표지 사진, 올릴 때 쓸 글과 태그를 같이 드려요.</p></li>
+  </ol>
+</div></section>
+
+<section id="price" class="wide"><div>
+  <h2>가격은 세 가지예요</h2>
+  <div class="plans">
+    <div class="plan"><h3>맛보기 1편</h3><strong>30,000원</strong><ul><li>15~30초 영상</li><li>수정 1회</li><li>2일 안에 완성</li></ul></div>
+    <div class="plan best"><h3>월 4편</h3><strong>160,000원</strong><ul><li>15~40초 영상</li><li>촬영 안내와 AI 목소리 포함</li><li>편마다 수정 1회</li></ul></div>
+    <div class="plan"><h3>월 8편</h3><strong>300,000원</strong><ul><li>15~40초 영상</li><li>촬영 안내와 AI 목소리 포함</li><li>편마다 수정 2회</li></ul></div>
+  </div>
+  <p class="note">편집에 AI 도구를 함께 써요. AI로 만든 장면이 들어가면 미리 말씀드려요. 조회수나 매출은 약속드리지 않아요. 방문 촬영과 계정에 대신 올리는 일은 포함되지 않아요.</p>
+</div></section>
+
+<section id="s3"><div>
+  <h2>찍어둔 영상, 하나 보내보세요</h2>
+  <p>가게 이름과 영상 한 개면 충분해요. 어떻게 만들 수 있을지 먼저 말씀드릴게요.</p>
+  <p class="mail">help@kkulcut.com</p>
+  <div class="btns"><button class="btn dark" id="copy">메일 주소 복사</button><a class="btn line" href="mailto:help@kkulcut.com?subject=%EC%88%8F%ED%8F%BC%20%EC%A0%9C%EC%9E%91%20%EB%AC%B8%EC%9D%98">메일 쓰기</a></div>
+</div></section>
+</main>
+<footer><span>꿀컷 숏폼 제작</span><a href="../">다른 작업 보기</a></footer>
+<dialog id="dlg" aria-label="영상 보기"><video id="full" controls playsinline></video><button class="btn" id="x">닫기</button></dialog>
+<div id="say" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const h=$('h1');h.innerHTML=h.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');
+const ws=[...h.children];let n=0;ws[2].classList.add('on');if(!still)setInterval(()=>{ws.forEach((w,i)=>w.classList.toggle('on',i===n%4));if(n%4===3)ws[2].classList.add('on');n++},520);
+const d=$('dlg'),v=$('full');
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{v.src=b.dataset.v;d.showModal();v.play().catch(()=>{})});
+$('x').onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()};d.onclose=()=>{v.pause();v.removeAttribute('src');v.load()};
+let to;$('copy').onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText('help@kkulcut.com')}catch{ok=0}
+ $('say').textContent=ok?'메일 주소를 복사했어요':'복사가 안 됐어요. 주소를 길게 눌러 복사해 주세요';$('say').classList.add('on');clearTimeout(to);to=setTimeout(()=>$('say').classList.remove('on'),2400)};
+}
+</script>
+
+<script type="module">
+import * as T from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,phone=innerWidth<700;
+const R=new T.WebGLRenderer({canvas:document.getElementById('gl'),alpha:true,antialias:true});
+R.toneMapping=T.NeutralToneMapping;
+const S=new T.Scene(),C=new T.PerspectiveCamera(30,1,.1,60);C.position.z=14;
+{const e=new T.Scene();e.background=new T.Color('#777a9a');const p=(x,y,z,w,h,c,k)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(k),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);e.add(m)};
+ p(-6,4,4,3,8,'#fff',8);p(6,3,3,2,8,'#ffd0ea',6);p(0,8,0,8,8,'#fff',3);S.environment=new T.PMREMGenerator(R).fromScene(e,.03).texture}
+const sun=new T.DirectionalLight('#fff',2.2);sun.position.set(-4,6,7);S.add(sun);
+const mix=(a,b,k)=>a+(b-a)*k,cl=x=>Math.max(0,Math.min(1,x)),ease=x=>1-Math.pow(1-cl(x),3),rnd=(a,b)=>a+Math.random()*(b-a);
+const mat=(c,r=.3,o={})=>new T.MeshPhysicalMaterial({color:c,roughness:r,clearcoat:.7,clearcoatRoughness:.15,...o});
+const rr=(w,h,r)=>{const s=new T.Shape(),x=-w/2,y=-h/2;s.absarc(x+w-r,y+r,r,-Math.PI/2,0);s.absarc(x+w-r,y+h-r,r,0,Math.PI/2);s.absarc(x+r,y+h-r,r,Math.PI/2,Math.PI);s.absarc(x+r,y+r,r,Math.PI,Math.PI*1.5);return s};
+const flat=(w,h,r)=>{const g=new T.ShapeGeometry(rr(w,h,r),14),p=g.attributes.position,u=g.attributes.uv;for(let i=0;i<p.count;i++)u.setXY(i,p.getX(i)/w+.5,p.getY(i)/h+.5);return g};
+const slab=(w,h,r,d,b)=>new T.ExtrudeGeometry(rr(w-b*2,h-b*2,Math.max(.01,r-b)),{depth:d-b*2,bevelSize:b,bevelThickness:b,bevelSegments:5,curveSegments:14}).translate(0,0,-d/2+b);
+
+// 영상 하나에 여러 화면을 담아 폰에서도 가볍게 재생 (왼쪽 촬영본 | 오른쪽 완성본)
+function film(name){const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.src=name+'.mp4';
+ const u={value:new T.TextureLoader().load(name+'.jpg',t=>{t.colorSpace=T.NoColorSpace})};
+ v.addEventListener('playing',()=>{if(!u.live){u.live=1;const t=new T.VideoTexture(v);t.colorSpace=T.NoColorSpace;u.value=t}});
+ let want=false;const go=()=>{if(want&&!still)v.play().catch(()=>{});else v.pause()};addEventListener('pointerdown',go);
+ return{v,u,on(x){if(x!==want){want=x;go()}}}}
+const cmp=film('compare'),works=film('works');
+const vs='varying vec2 q;void main(){q=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
+const wipe={value:.5};
+const split=w=>new T.ShaderMaterial({uniforms:{t:cmp.u,w},vertexShader:vs,toneMapped:false,fragmentShader:'uniform sampler2D t;uniform float w;varying vec2 q;void main(){float s=step(w,q.x);vec3 c=texture2D(t,vec2(clamp(q.x,.004,.996)*.5+.5*s,q.y)).rgb;float l=smoothstep(.009,.005,abs(q.x-w));gl_FragColor=vec4(mix(c,vec3(1.,.88,.3),l),1.);}'});
+
+const items=[];const item=(id,f)=>{const g=new T.Group(),inner=new T.Group();g.add(inner);S.add(g);items.push({id,el:document.getElementById(id),g,up:f(inner)})};
+const PW=2.5,PH=PW*16/9;
+function device(g){
+ const b=new T.Mesh(slab(PW+.2,PH+.2,.4,.3,.07),mat('#181b45',.25,{metalness:.5}));g.add(b);
+ [[PW/2+.11,.75,.5],[-PW/2-.11,.9,.34],[-PW/2-.11,.4,.34]].forEach(([x,y,h])=>{const m=new T.Mesh(slab(.06,h,.02,.1,.01),mat('#3b3f7d',.3,{metalness:.6}));m.position.set(x,y,0);g.add(m)});return b}
+
+// 첫 장면: 밀어서 비교하는 폰
+item('s0',g=>{device(g);const s=new T.Mesh(flat(PW,PH,.3),split(wipe));s.position.z=.153;g.add(s);
+ const cam=new T.Mesh(flat(.62,.17,.085),new T.MeshBasicMaterial({color:'#05060f'}));cam.position.set(0,PH/2-.17,.157);g.add(cam);
+ // 가르는 손잡이
+ const k=new T.Group();g.add(k);k.position.z=.3;const kb=new T.Mesh(new T.CylinderGeometry(.27,.27,.12,40).rotateX(Math.PI/2),mat('#ffe14d',.25));k.add(kb);
+ [-1,1].forEach(d=>{const t=new T.Shape();t.moveTo(d*.17,0);t.lineTo(d*.06,.09);t.lineTo(d*.06,-.09);const m=new T.Mesh(new T.ShapeGeometry(t),new T.MeshBasicMaterial({color:'#0f1238',side:T.DoubleSide}));m.position.z=.065;k.add(m)});
+ return(p,t)=>{g.rotation.set(.06+Math.sin(t*.8)*.03,-.3+p*1.7+Math.sin(t*.6)*.06,.05);g.position.y=Math.sin(t*1.1)*.07;k.position.x=(wipe.value-.5)*PW;k.position.y=-.35}});
+
+// 층층이 나뉘는 영상
+const draw=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const t=new T.CanvasTexture(c);t.colorSpace=T.NoColorSpace;const x=c.getContext('2d');f(x,w,h);return{x,t}};
+const FONT='"Black Han Sans","Malgun Gothic",sans-serif';
+const words=[[0.15,1.27,'겨울 거실에 핀 이',[.15,.47,.95,1.11]],[1.27,2.6,'꽃, 이름 아세요?',[1.27,1.55,1.83]],[2.61,4.18,'엔젤트럼펫, 천사의',[2.66,3.66]],[4.18,5.14,'나팔이에요',[4.18]],[5.14,7.4,'밤이면 향이 진해지지만',[5.14,5.76,6.22]],[7.42,8.76,'잎도 꽃도 독성이',[7.42,7.81,8.19]],[8.76,9.4,'있어요',[8.76]],[9.44,10.77,'아이와 반려동물은 꼭',[9.44,9.88,10.62]],[10.77,11.5,'조심하세요',[10.77]],[11.58,12.81,'팔로우하면 알짜만',[11.58,12.28]],[12.81,15.4,'떠먹여 드림',[12.81,13.29]]];
+const env='5753446762751386523244003651000000046777740567620011165688387611771002200001772265457710873643346530000115564343546543313713102463330035555521115444478229619510188862027120866640077564000116786967802346643134521570113126750333210115328448978544577721464095636827243332221100000000000001121111110000000000000';
+const txt=(x,s,X,Y,size,fill,stroke='#0f1238')=>{x.font=`${size}px ${FONT}`;x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.lineWidth=size*.2;x.strokeStyle=stroke;x.strokeText(s,X,Y);x.fillStyle=fill;x.fillText(s,X,Y)};
+item('s1',g=>{
+ const pane=(m,z)=>{const o=new T.Group();o.add(m);g.add(o);o.z=z;return o};
+ const raw=pane(new T.Mesh(flat(PW,PH,.22),split({value:2})),-1);const back=new T.Mesh(slab(PW+.1,PH+.1,.26,.12,.03),mat('#fff',.4));back.position.z=-.07;raw.add(back);
+ const glass=z=>{const o=pane(new T.Mesh(flat(PW,PH,.22),new T.MeshPhysicalMaterial({color:'#fff',roughness:.08,transparent:true,opacity:.17,envMapIntensity:2,side:T.DoubleSide,depthWrite:false})),z);
+  const e=new T.LineLoop(new T.BufferGeometry().setFromPoints(rr(PW,PH,.22).getPoints(12).map(p=>new T.Vector3(p.x,p.y,0))),new T.LineBasicMaterial({color:'#fff',transparent:true,opacity:.9}));o.add(e);return o};
+ const g1=glass(-.1),g2=glass(.8),g3=glass(1.7);
+ const over=(o,d)=>{const m=new T.Mesh(new T.PlaneGeometry(PW,PH),new T.MeshBasicMaterial({map:d.t,transparent:true,depthWrite:false,toneMapped:false}));m.position.z=.02;m.renderOrder=3;o.add(m)};
+ const title=()=>(x,w,h)=>{x.clearRect(0,0,w,h);txt(x,'이 꽃 이름',w/2,170,86,'#fff');txt(x,'아세요?',w/2,275,96,'#ffe14d')};
+ const a=draw(540,960,title()),b=draw(540,960,()=>{});a.t.colorSpace=b.t.colorSpace=T.SRGBColorSpace;over(g1,a);over(g2,b);
+ // 경고판 모형
+ const tri=new T.Shape();tri.moveTo(0,.42);tri.lineTo(.46,-.36);tri.lineTo(-.46,-.36);tri.closePath();const sign=new T.Group();sign.add(new T.Mesh(new T.ExtrudeGeometry(tri,{depth:.1,bevelSize:.07,bevelThickness:.05,bevelSegments:4}),mat('#ffd21f',.25)));const ex=new T.Mesh(new T.CapsuleGeometry(.045,.24,4,10),mat('#0f1238',.4));ex.position.set(0,.02,.17);const dot=new T.Mesh(new T.SphereGeometry(.055,14,10),ex.material);dot.position.set(0,-.24,.17);sign.add(ex,dot);sign.position.set(0,-.1,.12);g1.add(sign);
+ let last='';document.fonts?.load(`40px ${FONT}`,'꽃').then(()=>{title()(a.x,540,960);a.t.needsUpdate=true;last=''}).catch(()=>{});
+ const N=26,bars=new T.InstancedMesh(slab(.062,1,.03,.09,.012),mat('#2545ff',.3),N),D=new T.Object3D();bars.frustumCulled=false;g3.add(bars);
+ const say=t=>{const L=words.find(w=>t>=w[0]&&t<w[1]);let i=-1;if(L)L[3].forEach((s,j)=>{if(t>=s)i=j});const key=L?L[2]+i:'';if(key===last)return;last=key;const x=b.x;x.clearRect(0,0,540,960);
+  if(L){const W=L[2].split(' ');x.font=`56px ${FONT}`;const sp=18,m=W.map(w=>x.measureText(w).width),tot=m.reduce((p,q)=>p+q,0)+sp*(W.length-1),k=Math.min(1,500/tot);x.save();x.translate(270,700);x.scale(k,k);let X=-tot/2;W.forEach((w,j)=>{const c=X+m[j]/2;if(j===i){x.fillStyle='#ffe14d';x.beginPath();x.roundRect(X-12,-42,m[j]+24,82,14);x.fill();x.font=`56px ${FONT}`;x.textAlign='center';x.textBaseline='middle';x.fillStyle='#0f1238';x.fillText(w,c,0)}else txt(x,w,c,0,56,'#fff');X+=m[j]+sp});x.restore()}b.t.needsUpdate=true};
+ return(p,t)=>{const k=ease((1-Math.abs(p)*1.15)/.75),T0=still?1.4:cmp.v.currentTime;say(T0);
+  g.rotation.set(.16,-.72+p*.7+Math.sin(t*.5)*.08,.02);g.scale.setScalar(.88);
+  [raw,g1,g2,g3].forEach((o,i)=>{o.position.z=o.z*mix(.16,1.12,k);o.position.x=(i-1.5)*.1*k});sign.rotation.set(0,Math.sin(t*1.4)*.7,Math.sin(t*2)*.08);
+  for(let i=0;i<N;i++){const v=+(env[Math.floor(T0*20)+i-13]||0)/9;D.position.set((i-(N-1)/2)*.086,-1.62,.06);D.scale.set(1,.07+v*.95,1);D.updateMatrix();bars.setMatrixAt(i,D.matrix)}bars.instanceMatrix.needsUpdate=true}});
+
+// 작업 모음: 둥글게 늘어선 화면들
+item('s2',g=>{const n=6,w=1.62,h=w*16/9,geo=flat(w,h,.16),cards=[...Array(n)].map((_,i)=>{const o=new T.Group(),m=new T.Mesh(geo,new T.ShaderMaterial({uniforms:{t:works.u,o:{value:new T.Vector2(i%3,1-Math.floor(i/3))}},vertexShader:vs,toneMapped:false,fragmentShader:'uniform sampler2D t;uniform vec2 o;varying vec2 q;void main(){gl_FragColor=vec4(texture2D(t,(o+clamp(q,.006,.994))/vec2(3.,2.)).rgb,1.);}'}));m.position.z=.062;const k=m.clone();k.rotation.y=Math.PI;k.position.z=-.062;o.add(k);
+  o.add(new T.Mesh(slab(w+.1,h+.1,.2,.12,.03),mat(['#ffe14d','#ff9ecb','#8ff0c8'][i%3],.3)),m);g.add(o);return o});
+ return(p,t)=>{const r=wide?3.7:2.25;g.position.set(0,wide?-1.15:-.9,-r+.4);g.rotation.x=.12;
+  cards.forEach((c,i)=>{const a=i/n*Math.PI*2-p*1.9+t*.14+turn*1.6;c.position.set(Math.sin(a)*r,Math.sin(a*2+t)*.1,Math.cos(a)*r);c.rotation.y=a+Math.sin(t+i)*.05})}});
+
+// 문의: 재생 버튼
+const playGeo=(()=>{const s=new T.Shape();const r=.2,P=[[-.5,.72],[.78,0],[-.5,-.72]];P.forEach((p,i)=>{const q=P[(i+1)%3],o=P[(i+2)%3],u=(a,b)=>{const d=Math.hypot(b[0]-a[0],b[1]-a[1]);return[a[0]+(b[0]-a[0])/d*r*1.5,a[1]+(b[1]-a[1])/d*r*1.5]},A=u(p,o),B=u(p,q);i?s.lineTo(...A):s.moveTo(...A);s.quadraticCurveTo(p[0],p[1],B[0],B[1])});s.closePath();return new T.ExtrudeGeometry(s,{depth:.26,bevelSize:.12,bevelThickness:.12,bevelSegments:7,curveSegments:10}).translate(0,0,-.13)})();
+item('s3',g=>{const b=new T.Mesh(slab(3.7,3.7,1.84,.75,.2),mat('#2545ff',.2)),p1=new T.Mesh(playGeo,mat('#fff',.25));p1.position.z=.5;p1.scale.setScalar(1.15);g.add(b,p1);
+ return(p,t)=>{g.rotation.set(.12+Math.sin(t*.7)*.07,-.45+p*1.5+Math.sin(t*.5)*.18,.05);p1.position.z=.5+Math.abs(Math.sin(t*1.6))*.22;g.scale.setScalar(.85)}});
+
+// 떠다니는 재생 버튼들
+const N=phone?16:34,D=new T.Object3D(),fly=new T.InstancedMesh(playGeo,mat('#fff',.28),N);fly.frustumCulled=false;S.add(fly);
+const pal=['#ffe14d','#ff9ecb','#8ff0c8','#ff4a5e','#ffffff'];for(let i=0;i<N;i++)fly.setColorAt(i,new T.Color(pal[i%5]));
+const F=[...Array(N)].map(()=>({x:rnd(-.62,.62),y:rnd(0,1),z:rnd(-10,0),s:rnd(.1,.24),q:rnd(0,6),v:rnd(.6,1.4),ox:0,oy:0}));
+
+let W=1,H=1,wide=true;
+const size=()=>{const w=document.documentElement.clientWidth,h=innerHeight;R.setPixelRatio(Math.min(devicePixelRatio,phone?1.75:2));R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();H=2*C.position.z*Math.tan(C.fov*Math.PI/360);W=H*C.aspect;wide=W>H};size();addEventListener('resize',size);
+// 마우스와 손가락: 비교선, 기울기, 회전, 흩어짐
+const range=document.getElementById('wipe');let goal=.5,held=0,mx=0,my=0,ex=0,ey=0,spin=0,turn=0,near=0,hot=0;
+range.addEventListener('input',()=>{goal=1-range.value/100;held=performance.now()});
+const move=(x,y,touch)=>{const nx=x/innerWidth-.5,ny=y/innerHeight-.5;if(hot)spin=Math.max(-.08,Math.min(.08,spin+(nx-mx)*.18));if(document.activeElement!==range||!range.matches(':active')){const dx=nx-mx;if(touch){if(hot)goal=cl(goal+dx*1.6)}else goal=cl((nx-(wide?.02:-.35))/(wide?.44:.7));held=performance.now()}mx=nx;my=ny;hot=1};
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse')move(e.clientX,e.clientY)});
+addEventListener('touchstart',e=>{hot=0;move(e.touches[0].clientX,e.touches[0].clientY,1)},{passive:true});
+addEventListener('touchmove',e=>move(e.touches[0].clientX,e.touches[0].clientY,1),{passive:true});
+addEventListener('touchend',()=>{hot=0;mx=my=0});document.addEventListener('mouseleave',()=>{hot=0;mx=my=0});
+let sy=scrollY;
+R.setAnimationLoop(ms=>{
+ const t=still?0:ms/1000,vh=innerHeight;sy=still?scrollY:sy+(scrollY-sy)*.16;const lag=scrollY-sy;if(!still){ex+=(mx-ex)*.09;ey+=(my-ey)*.09;near+=(hot-near)*.08;spin*=.95;turn=(turn+spin)*.988}
+ if(!still&&ms-held>2600)goal=.5+Math.sin(t*.9)*.36; // 가만히 있으면 스스로 왔다 갔다
+ wipe.value+=(goal-wipe.value)*(still?1:.14);if(!range.matches(':active'))range.value=100-wipe.value*100;
+ let c=false,w=false;
+ items.forEach(it=>{const r=it.el.getBoundingClientRect(),full=it.id==='s2';let cy=(r.top+lag+(wide||full?r.height/2:0));
+  let raw;if(wide||full)raw=(cy-vh/2)/vh;else raw=(r.top+lag)/vh; // 폰에서는 구역 맨 위에 3D를 둠
+  const small=it.id==='s3'&&!wide;it.g.visible=Math.abs(raw)<1.25&&!small;if(!it.g.visible)return;if(it.id==='s2')w=true;else if(it.id!=='s3')c=true;
+  const p=Math.max(-1.3,Math.min(1.3,raw)),s=full?(wide?Math.min(1,W/12):Math.min(1,W/4.6)):wide?Math.min(1.12,W/11.5):Math.min(.86,W/4.6);
+  it.g.position.set(wide&&!full?W*.24:0,-raw*H*1.04+(wide||full?0:H*.2),0);it.g.position.x+=ex*.4;it.g.position.y-=ey*.3;it.g.scale.setScalar(s);it.g.rotation.set(ey*.5,ex*(it.id==='s0'?.8:.3)+(full?0:turn*(it.id==='s1'?.35:.8)),-ex*.08);it.up(p,t)});
+ cmp.on(c);works.on(w);
+ F.forEach((f,i)=>{const d=(C.position.z-f.z)/C.position.z,y=((f.y+sy/vh*.4*f.v/d+t*.012*f.v)%1+1)%1,X=f.x*W*d,Y=(y-.5)*H*d*1.25,gx=X-ex*W*d,gy=Y+ey*H*d,q=Math.hypot(gx,gy)+.001,push=near*Math.max(0,1-q/(2.6*d))**2*2.4*d;f.ox+=(gx/q*push-f.ox)*.12;f.oy+=(gy/q*push-f.oy)*.12;
+  D.position.set(X+f.ox,Y+f.oy,f.z-1);const u=D.position.x/(W*d),v=D.position.y/(H*d),e=wide?Math.min(.08-u,.47-Math.abs(v)):.02-v; // 글자 자리는 비움
+  D.scale.setScalar(f.s*(1-cl(e/.06)));D.rotation.set(Math.sin(t*.6*f.v+f.q)*.6+f.oy,f.q+t*.5*f.v+sy*.002+f.ox,f.q*.3);D.updateMatrix();fly.setMatrixAt(i,D.matrix)});fly.instanceMatrix.needsUpdate=true;
+ R.render(S,C)});
+</script>
+</body>
+</html>
